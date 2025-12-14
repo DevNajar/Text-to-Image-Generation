@@ -1,65 +1,192 @@
-{%extends 'base.html'%}
-{%load static%}
+{% extends 'base.html' %}
+{% load static %}
 
-
-
-{%block contents%}
+{% block contents %}
 <style>
-    body{
-    background-color: white;
-    }
+/* PAGE BACKGROUND */
+.user-login-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, #eef3ff, #f8fafc);
+    padding: 30px;
+}
+
+/* MAIN CARD */
+.login-card {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 48px 42px;
+    width: 100%;
+    max-width: 430px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.12);
+    animation: fadeUp 0.6s ease;
+}
+
+/* HEADER */
+.login-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #0d6efd;
+    text-align: center;
+}
+
+.login-subtitle {
+    text-align: center;
+    font-size: 15px;
+    color: #6b7280;
+    margin: 10px 0 22px;
+}
+
+/* FORM PANEL (REPLACED GREEN BLOCK) */
+.login-form {
+    background: linear-gradient(135deg, #f1f5ff, #eef2ff);
+    padding: 20px;          /* ↓ was 26px */
+    border-radius: 16px;    /* slightly tighter */
+    border: 1px solid #e0e7ff;
+}
+
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 14px;   /* ↓ was 18px */
+}
+
+.login-form label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    display: block;
+}
+
+/* INPUTS */
+.login-form input {
+    width: 100%;
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid #d1d5db;
+    background: #ffffff;
+    padding: 0 14px;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+.login-form input:hover {
+    border-color: #9ca3af;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25);
+}
+
+/* LOGIN BUTTON – FIXED */
+.login-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    border: none;
+    background: linear-gradient(135deg, #4f46e5, #3b82f6);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px rgba(79, 70, 229, 0.45);
+}
+
+.login-btn:active {
+    transform: translateY(0);
+}
+
+/* ERROR MESSAGE */
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+/* FOOTER */
+.login-footer {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 14px;
+    color: #4b5563;
+}
+
+.login-footer a {
+    color: #2563eb;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 </style>
 
 
-<!--contact -->
-<div id="contact" class="contact">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="titlepage">
+<div class="user-login-page">
+    <div class="login-card">
 
-                </div>
-            </div>
+        <div class="login-title">User Login</div>
+        <div class="login-subtitle">
+            Access AI-powered text-to-image generation
         </div>
-        <br><br>
-        <br><br>
-        <div class="row justify-content-center">
-            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 padding-right">
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                        <form  action="{% url 'UserLoginCheck' %}" method="POST">
-                            {% csrf_token %}
-                            <legend style="font-weight: bolder; text-align: center; color: tomato;">
-                                User Login
-                            </legend>
-                            <div class="row">
-                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                                    <input class="form-control" placeholder="Login id" type="text" name="loginid">
-                                </div>
-                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                                    <input class="form-control" placeholder="Password" type="password" name="pswd">
-                                </div>
-                                <!--                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">-->
-                                <!--                                    <input class="form-control" placeholder="Phone" type="text" name="Phone">-->
-                                <!--                                </div>-->
-                                <!--                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">-->
-                                <!--                                    <textarea class="textarea>" placeholder="Message" type="text"-->
-                                <!--                                              name="Message"></textarea>-->
-                                <!--                                </div>-->
-                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                                    <button class="btn btn-info" href="#">Login</button>
-                                </div>
-                            </div>
-                        </form>
+
+        {% if messages %}
+            {% for message in messages %}
+                {% if 'Login' in message.message or 'Password' in message.message or 'account' in message.message %}
+                    <div class="alert alert-danger text-center">
+                        {{ message }}
                     </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
 
-                </div>
-            </div>
 
+    <form method="POST" action="{% url 'UserLoginCheck' %}" class="login-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Login ID</label>
+            <input type="text" name="loginid" placeholder="Enter your login ID" required>
         </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+    </form>
+
+
+        <div class="login-footer">
+            New user?
+            <a href="{% url 'UserRegister' %}">Create an account</a>
+        </div>
+
     </div>
 </div>
-<!--end contact-->
-<br>
-
-{%endblock%}
+{% endblock %}

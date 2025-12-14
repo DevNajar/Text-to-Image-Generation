@@ -1,38 +1,191 @@
-{% extends 'users/userbase.html'%}
+{% extends 'users/userbase.html' %}
 {% load static %}
 
-{%block contents%}
+{% block contents %}
 
+<!-- ================= USER DASHBOARD HERO ================= -->
+<section class="py-5"
+         style="background: linear-gradient(135deg, #f5f9ff, #eef3ff);">
+    <div class="container">
+        <div class="row align-items-center">
 
-<section>
-    <div id="main_slider" class="carousel slide banner-main" data-ride="carousel">
-        <ol class="carousel-indicators">
-            <li data-target="#main_slider" data-slide-to="0" class="active"></li>
-            <li data-target="#main_slider" data-slide-to="1"></li>
-            <li data-target="#main_slider" data-slide-to="2"></li>
-        </ol>
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <div class="container">
-                    <div class="row marginii">
-                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                            <div class="carousel-caption ">
-                                <h1>Implementation of Text-to-image Generators in the Development of the Usability
-                                    Interface for the Construction of a Web Page </strong></h1>
+            <!-- TEXT -->
+            <div class="col-lg-6 col-md-12 mb-4">
+                <h2 class="font-weight-bold mb-3" style="line-height:1.4;">
+                    Welcome,
+                    <span style="color:#4f46e5;">
+                        {{ request.session.loggeduser }}
+                    </span>
+                </h2>
 
-                            </div>
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                            <div class="img-box">
-                                <figure><img src="{% static 'images/generated_image.png' %}" alt="img"/></figure>
-                            </div>
-                        </div>
+                <h4 class="text-muted mb-3">
+                    Text-to-Image Generator Dashboard
+                </h4>
+
+                <p class="text-muted mb-4" style="font-size:16px;">
+                    Convert natural language descriptions into AI-generated images.
+                    Describe what you imagine and let the system generate visuals
+                    instantly using deep learning.
+                </p>
+
+                <!-- Primary CTA -->
+                <a href="{% url 'test_text_to_image' %}"
+                   class="btn btn-lg px-5 py-3 mr-3"
+                   style="
+                        background: linear-gradient(135deg, #6366f1, #4f46e5);
+                        color:#fff;
+                        border-radius: 14px;
+                        font-weight:600;
+                   ">
+                    Generate Image
+                </a>
+
+                <!-- Secondary CTA -->
+                <a href="#how-it-works"
+                   class="btn btn-outline-primary btn-lg px-4 py-3"
+                   style="border-radius:14px;">
+                    How It Works
+                </a>
+            </div>
+
+            <!-- IMAGE -->
+            <div class="col-lg-6 col-md-12 text-center">
+                <img src="{% static 'images/generated_image.png' %}"
+                     class="img-fluid rounded shadow-lg"
+                     alt="AI Generated Image"
+                     style="max-height:360px; transition:transform 0.35s;"
+                     onmouseover="this.style.transform='scale(1.06)'"
+                     onmouseout="this.style.transform='scale(1)'">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ================= QUICK ACTIONS ================= -->
+<section class="py-5 bg-white">
+    <div class="container">
+
+        <h3 class="text-center font-weight-bold mb-5">
+            Quick Actions
+        </h3>
+        <div class="row text-center">
+
+            <!-- Generate -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card d-flex flex-column">
+                    <i class="fa fa-magic fa-3x text-primary mb-3"></i>
+                    <h5 class="font-weight-bold">Generate Image</h5>
+                    <p class="text-muted mb-4">
+                        Start creating AI-generated images from text prompts.
+                    </p>
+
+                    <div class="mt-auto">
+                        <a href="{% url 'test_text_to_image' %}"
+                        class="btn btn-primary action-btn">
+                            Start Now
+                        </a>
                     </div>
+                </div>
+            </div>
+
+            <!-- How it works -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card d-flex flex-column">
+                    <i class="fa fa-info-circle fa-3x text-success mb-3"></i>
+                    <h5 class="font-weight-bold">How It Works</h5>
+                    <p class="text-muted mb-4">
+                        Understand how text prompts are converted into images.
+                    </p>
+
+                    <div class="mt-auto">
+                        <a href="#how-it-works"
+                        class="btn btn-success action-btn">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card d-flex flex-column">
+                    <i class="fa fa-sign-out fa-3x text-danger mb-3"></i>
+                    <h5 class="font-weight-bold">Logout</h5>
+                    <p class="text-muted mb-4">
+                        End your session securely.
+                    </p>
+
+                    <div class="mt-auto">
+                        <a href="{% url 'index' %}"
+                        class="btn btn-danger action-btn">
+                            Logout
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="py-5 bg-light" id="how-it-works">
+    <div class="container">
+
+        <h3 class="text-center font-weight-bold mb-5">
+            How It Works
+        </h3>
+
+        <div class="row text-center">
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+                    <i class="fa fa-keyboard-o fa-3x text-primary mb-3"></i>
+                    <h5 class="font-weight-bold">Enter Text</h5>
+                    <p class="text-muted">
+                        Describe the image you want using natural language.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+                    <i class="fa fa-cogs fa-3x text-success mb-3"></i>
+                    <h5 class="font-weight-bold">AI Processing</h5>
+                    <p class="text-muted">
+                        The AI model processes your text using deep learning.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0 shadow-sm p-4 hover-card">
+                    <i class="fa fa-download fa-3x text-warning mb-3"></i>
+                    <h5 class="font-weight-bold">View & Download</h5>
+                    <p class="text-muted">
+                        View the generated image and download it instantly.
+                    </p>
                 </div>
             </div>
 
         </div>
     </div>
 </section>
-<!-- plant -->
-{%endblock%}
+
+<!-- Footer spacing -->
+<div style="height:40px;"></div>
+
+<!-- Hover Effect -->
+<style>
+    .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+    }
+</style>
+
+{% endblock %}

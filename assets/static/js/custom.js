@@ -367,5 +367,40 @@ $(function () {
 		interval: 5000
 	});
 
+	/* ================================
+   TEXT TO IMAGE – UX IMPROVEMENTS
+================================ */
+
+$(document).ready(function () {
+
+    const form = $('form');
+    const generateBtn = form.find('button[type="submit"]');
+
+    form.on('submit', function () {
+
+        // Prevent double submit
+        generateBtn.prop('disabled', true);
+
+        // Change button text
+        generateBtn.html('Generating Image...');
+
+        // Add spinner
+        generateBtn.append(
+            ' <span class="spinner-border spinner-border-sm ml-2"></span>'
+        );
+		$('#aiLoading').fadeIn();
+
+
+    });
+
+    // Auto-scroll to result if exists
+    if ($('.generated-result').length) {
+        $('html, body').animate({
+            scrollTop: $('.generated-result').offset().top - 100
+        }, 800);
+    }
+
+});
+
 
 });

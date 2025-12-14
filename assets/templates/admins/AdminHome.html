@@ -1,38 +1,109 @@
-{% extends 'admins/adminbase.html'%}
+{% extends 'admins/adminbase.html' %}
 {% load static %}
 
-{%block contents%}
+{% block contents %}
 
+<!-- ================= ADMIN DASHBOARD ================= -->
+<section class="py-5" style="background:#f4f6f9;">
+    <div class="container">
 
-<section>
-    <div id="main_slider" class="carousel slide banner-main" data-ride="carousel">
-        <ol class="carousel-indicators">
-            <li data-target="#main_slider" data-slide-to="0" class="active"></li>
-            <li data-target="#main_slider" data-slide-to="1"></li>
-            <li data-target="#main_slider" data-slide-to="2"></li>
-        </ol>
-        <div class="carousel-inner">
-            <div class="carousel-item active">
-                <div class="container">
-                    <div class="row margin">
-                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                            <div class="carousel-caption ">
-                                <h1>Implementation of Text-to-image Generators in the Development of the Usability
-                                    Interface for the Construction of a Web Page </strong></h1>
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col">
+                <h2 class="font-weight-bold">
+                    Admin Dashboard
+                </h2>
+                <p class="text-muted">
+                    Manage users and monitor system activity
+                </p>
+            </div>
+        </div>
 
-                            </div>
-                        </div>
-                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-12">
-                            <div class="img-box">
-                                <figure><img src="{% static 'images/generated_image.png' %}" alt="img"/></figure>
-                            </div>
-                        </div>
-                    </div>
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h5 class="text-muted">Total Users</h5>
+                        <h2 class="font-weight-bold text-primary">
+                            {{ total_users }}
+                        </h2>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h5 class="text-muted">Activated Users</h5>
+                        <h2 class="font-weight-bold text-success">
+                            {{ activated_users }}
+                        </h2>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h5 class="text-muted">Pending Users</h5>
+                    <h2 class="font-weight-bold text-warning">
+                        {{ pending_users }}
+                    </h2>
+                </div>
+            </div>
+
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm border-0 text-center p-4">
+                    <h5 class="text-muted">System Status</h5>
+                    <h2 class="font-weight-bold text-info">
+                        Online
+                    </h2>
                 </div>
             </div>
 
         </div>
+
+        <!-- Action Cards -->
+        <div class="row">
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0 p-4 admin-card">
+
+                    <h4 class="font-weight-bold mb-3">
+                        User Management
+                    </h4>
+
+                    <p class="text-muted mb-4">
+                        View, activate, or delete registered users.
+                    </p>
+
+                    <a href="{% url 'RegisterUsersView' %}"
+                    class="btn btn-success btn-lg w-100">
+                        View Registered Users
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0 p-4 admin-card">
+
+                    <h4 class="font-weight-bold mb-3">
+                        AI Image Generation
+                    </h4>
+
+                    <p class="text-muted mb-4">
+                        Monitor AI-based text-to-image generation workflows.
+                    </p>
+
+                    <a href="{% url 'test_text_to_image' %}"
+                    class="btn btn-success btn-lg w-100">
+                        Go to Generator
+                    </a>
+
+                </div>
+            </div>
+
+
+        </div>
+
     </div>
 </section>
-<!-- plant -->
-{%endblock%}
+
+{% endblock %}

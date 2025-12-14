@@ -36,6 +36,7 @@ urlpatterns = [
     path("AdminLoginCheck/", admins.AdminLoginCheck, name="AdminLoginCheck"),
     path('RegisterUsersView/', admins.RegisterUsersView, name='RegisterUsersView'),
     path('ActivaUsers/', admins.ActivaUsers, name='ActivaUsers'),
+    path('DeactivateUser/', admins.DeactivateUser, name='DeactivateUser'),
     path("DeleteUsers/", admins.DeleteUsers, name="DeleteUsers"),
 
     # User Views

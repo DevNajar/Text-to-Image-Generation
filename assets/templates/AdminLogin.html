@@ -1,69 +1,80 @@
-{%extends 'base.html'%}
-{%load static%}
-{% block 'title' %}Admin Login{% endblock %}
-{% block 'admin_login' %}active{% endblock %}
+{% extends 'base.html' %}
+{% load static %}
 
+{% block contents %}
 
-{%block contents%}
-<style>
-    body{
-    background-color:white ;
-    }
+<section class="auth-wrapper">
 
+    <div class="auth-card">
 
+        <!-- Title -->
+        <h2 class="auth-title admin-title">Admin Login</h2>
+        <p class="auth-subtitle">Secure administrator access</p>
 
-</style>
+        <!-- 🔵 BLUE FORM PANEL (ADDED) -->
+        <div class="auth-form-box">
 
+            <form action="{% url 'AdminLoginCheck' %}" method="POST">
+                {% csrf_token %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-danger text-center" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
 
-<!--contact -->
-<div id="contact" class="contact">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="titlepage">
+                <!-- INNER BLUE PANEL (MISSING PART) -->
+                <div class="auth-inner">
 
-                </div>
-            </div>
-        </div>
-        <br><br>
-        <br><br>
-        <div class="row justify-content-center">
-            <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 paddimg-right">
-                <div class="row">
-                    <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                        <form  action="{% url 'AdminLoginCheck' %}" align="center" method="POST">
-                            {% csrf_token %}
-                            <legend style="font-weight: bolder; text-align: center; color: tomato;">
-                                Admin Login
-                            </legend>
-                            <div class="row">
-                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                                    <input class="form-control" placeholder="Login id" type="text" name="loginid">
-                                </div>
-                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                                    <input class="form-control" placeholder="Password" type="password" name="pswd">
-                                </div>
-                                <!--                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">-->
-                                <!--                                    <input class="form-control" placeholder="Phone" type="text" name="Phone">-->
-                                <!--                                </div>-->
-                                <!--                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">-->
-                                <!--                                    <textarea class="textarea>" placeholder="Message" type="text"-->
-                                <!--                                              name="Message"></textarea>-->
-                                <!--                                </div>-->
-                                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                                    <button class="btn btn-info" href="#">Login</button>
-                                </div>
-                            </div>
-                        </form>
+                    <div class="form-group">
+                        <label>Admin Login ID</label>
+                        <input
+                            type="text"
+                            name="loginid"
+                            placeholder="Enter admin login ID"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input
+                            type="password"
+                            name="pswd"
+                            placeholder="Enter admin password"
+                            required
+                        >
+                    </div>
+
+                    <!-- CENTERED BUTTON -->
+                    <div class="btn-center">
+                        <button type="submit" class="btn-primary">
+                            Login as Admin
+                        </button>
                     </div>
 
                 </div>
-            </div>
+            </form>
+
 
         </div>
-    </div>
-</div>
-<!--end contact-->
-<br>
 
-{%endblock%}
+        <!-- Footer -->
+        <div class="auth-footer">
+            Authorized administrators only
+        </div>
+
+    </div>
+
+</section>
+<script>
+    setTimeout(function () {
+        const alertBox = document.querySelector('.alert');
+        if (alertBox) {
+            alertBox.style.display = 'none';
+        }
+    }, 3000);
+</script>
+{% endblock %}
+

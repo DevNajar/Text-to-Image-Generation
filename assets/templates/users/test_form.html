@@ -2,85 +2,169 @@
 {% load static %}
 
 {% block contents %}
-<style>
-    body {
-        background-color: white;
-    }
 
-    .form-container {
-        background: #fff;
-        padding: 30px;
-        border-radius: 10px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        text-align: center;
-    }
-
-    .form-title {
-        font-weight: bold;
-        color: orange;
-        font-size: 25px;
-        margin-bottom: 15px;
-    }
-
-    .textarea {
-        width: 100%;
-        height: 120px;
-        padding: 10px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        resize: none;
-        font-size: 16px;
-    }
-
-    .btn-generate {
-        width: 100%;
-        padding: 12px;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 5px;
-        background-color: #007bff;
-        border: none;
-        color: white;
-        transition: 0.3s ease;
-    }
-
-    .btn-generate:hover {
-        background-color: #0056b3;
-    }
-    .error-message {
-        color: red;
-        text-align: center;
-        margin-top: 10px;
-        font-size: 16px;
-    }
-</style>
-
-<!-- Contact Section -->
-<div id="contact" class="contact d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+<section class="py-5"
+         style="background: linear-gradient(135deg, #f5f9ff, #eef3ff); min-height:75vh;">
     <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-lg-6">
-                <div class="form-container">
-                    {% if messages %}
-                        <div class="error-message">
-                            {% for message in messages %}
-                            {{ message }}
-                            {% endfor %}
-                        </div><br>
-                        {% endif %}
-                    <form action="{% url 'test_text_to_image' %}" method="POST">
-                        {% csrf_token %}
-                        <legend class="form-title">
-                            Enter a proper value to Generate the Image
-                        </legend>
-                        <textarea class="textarea" placeholder="Describe the image..." name="description"></textarea>
-                        <button type="submit" class="btn btn-generate mt-3">Generate Image</button>
-                    </form>
-                </div>
+
+        <!-- ================= TITLE ================= -->
+        <div class="row mb-4">
+            <div class="col text-center">
+                <h2 class="font-weight-bold">
+                    Text to Image Generator
+                </h2>
+                <p class="text-muted mt-2">
+                    Describe the image you want and let AI generate it.
+                </p>
             </div>
         </div>
+
+        <!-- ================= FORM ================= -->
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+
+                <div class="card border-0 shadow-lg generator-card">
+                    <div class="card-body p-4">
+
+                        <form method="POST" id="imageForm">
+                            {% csrf_token %}
+
+                            <div class="form-group mb-4">
+                                <label class="font-weight-bold">
+                                    Image Description
+                                </label>
+                                <textarea name="description"
+                                    class="form-control prompt-box"
+                                    rows="4"
+                                    placeholder="Example: A futuristic city at sunset with flying cars"
+                                    required>{{ description }}</textarea>
+
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit"
+                                        id="generateBtn"
+                                        class="btn generate-btn">
+                                      Generate Image
+                                </button>
+                            </div>
+
+                            <!-- Loading Indicator -->
+                            <div class="text-center mt-4 d-none" id="loading">
+                                <div class="spinner-border text-primary"></div>
+                                <p class="mt-2 text-muted">
+                                    Generating image… Please wait
+                                </p>
+                            </div>
+
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ================= RESULT ================= -->
+        {% if image_url %}
+        <hr class="my-5">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+
+                <h4 class="font-weight-bold mb-4">
+                    Generated Image
+                </h4>
+
+                <div class="card shadow-lg border-0 p-4 generated-result">
+                    <img src="{{ image_url }}"
+                        class="img-fluid rounded"
+                        alt="Generated Image"
+                        style="max-height:450px;">
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ image_url }}"
+                    download
+                    class="btn btn-success px-5 py-2">
+                        Download Image
+                    </a>
+                </div>
+
+            </div>
+        </div>
+        {% endif %}
+
+
     </div>
-</div>
-<!-- End Contact Section -->
+</section>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+    const form = document.getElementById('imageForm');
+    const btn = document.getElementById('generateBtn');
+    const loading = document.getElementById('loading');
+    const overlay = document.getElementById('aiLoading');
+
+    form.addEventListener('submit', () => {
+        btn.disabled = true;
+        btn.innerText = 'Generating...';
+        loading.classList.remove('d-none');
+
+        if (overlay) {
+            overlay.style.display = 'flex';
+        }
+    });
+</script>
+
+<style>
+/* ================= ADVANCED TEXT TO IMAGE UI ================= */
+
+.generator-card {
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.prompt-box {
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    resize: none;
+    border: 1px solid #d1d5db;
+    transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+.prompt-box:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+}
+
+/* Generate Button */
+.generate-btn {
+    min-width: 220px;
+    height: 52px;
+    border-radius: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 35px rgba(79, 70, 229, 0.35);
+}
+
+/* Generated Image */
+.generated-result img {
+    transition: transform 0.3s ease;
+}
+
+.generated-result img:hover {
+    transform: scale(1.03);
+}
+</style>
 
 {% endblock %}
